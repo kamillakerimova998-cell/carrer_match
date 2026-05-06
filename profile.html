@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Career Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+<nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">Career<span>Match</span></div>
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="jobs.html">Browse Jobs</a>
+        <button id="logoutBtnProfile" class="btn-secondary">Log Out</button>
+    </div>
+</nav>
+
+<div class="form-container">
+    <div class="form-card" style="max-width: 650px;">
+        <h2>User Profile</h2>
+        <p class="subtitle">Update your skills, education, and professional projects.</p>
+
+        <form id="profileForm">
+            <div class="input-group">
+                <label for="profileName">Name</label>
+                <input type="text" id="profileName" required>
+            </div>
+
+            <div class="input-group">
+                <label for="profileBio">Bio / Education</label>
+                <textarea id="profileBio" rows="3" placeholder="e.g., Computer Science Student at MIT"></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="profileSkills">Skills (Comma-separated)</label>
+                <input type="text" id="profileSkills" placeholder="JavaScript, Python, Figma, React">
+            </div>
+
+            <div class="input-group">
+                <label for="profileProjects">Add Project</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="projTitle" placeholder="Project Title" style="flex:1">
+                    <input type="text" id="projDesc" placeholder="Description/Link" style="flex:2">
+                    <button type="button" id="addProjectBtn" class="btn-secondary">+</button>
+                </div>
+            </div>
+
+            <div id="projectsList" class="projects-list">
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Save Profile</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProfileData();
+    });
+</script>
+</body>
+</html>

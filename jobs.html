@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs - Career Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+<nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">Career<span>Match</span></div>
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="post-job.html" id="postJobLinkNav" style="display: none;">Post a Job</a>
+        <a href="login.html" id="loginLinkNav" class="btn-secondary">Log In</a>
+    </div>
+</nav>
+
+<div class="main-content">
+    <div class="filters-container">
+        <input type="text" id="searchJobs" class="search-input" placeholder="Search jobs by title..." onkeyup="filterJobs()">
+        <input type="text" id="filterSkills" class="search-input" placeholder="Filter by skill (e.g., Python)..." onkeyup="filterJobs()">
+    </div>
+
+    <div id="jobsContainer" class="job-card-grid">
+    </div>
+</div>
+
+<div id="testModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3>🧪 Mini Test Requirement</h3>
+        <p id="modalTestQuestion">Test question will go here...</p>
+        <form id="testForm">
+            <textarea id="modalAnswer" rows="4" placeholder="Type your answer here..." required></textarea>
+            <button type="submit" class="btn-primary btn-block" style="margin-top: 15px;">Submit Application</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadJobs();
+    });
+</script>
+</body>
+</html>

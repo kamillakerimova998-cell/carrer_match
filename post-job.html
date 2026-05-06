@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job - Career Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+<nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">Career<span>Match</span></div>
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="jobs.html">Browse Jobs</a>
+        <button id="logoutBtnPostJob" class="btn-secondary">Log Out</button>
+    </div>
+</nav>
+
+<div class="form-container">
+    <div class="form-card">
+        <h2>Post a Job or Internship</h2>
+        <p class="subtitle">Find your next talented intern or freelancer.</p>
+
+        <form id="postJobForm">
+            <div class="input-group">
+                <label for="jobTitle">Job Title</label>
+                <input type="text" id="jobTitle" placeholder="Frontend Developer Intern" required>
+            </div>
+
+            <div class="input-group">
+                <label for="jobDescription">Description</label>
+                <textarea id="jobDescription" rows="4" placeholder="Describe the responsibilities and work scope..." required></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="jobSkills">Required Skills (Comma-separated)</label>
+                <input type="text" id="jobSkills" placeholder="JavaScript, React, Tailwind, Git" required>
+            </div>
+
+            <div class="input-group">
+                <label for="jobTest">Optional Mini-Test Question for Candidates</label>
+                <input type="text" id="jobTest" placeholder="E.g., Describe a time you optimized a piece of code.">
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Publish Listing</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

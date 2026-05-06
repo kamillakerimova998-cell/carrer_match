@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Career Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+<nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">Career<span>Match</span></div>
+    <div class="nav-links">
+        <span id="navUserDisplay" style="color: #94a3b8;"></span>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="profile.html" id="profileLink">Profile</a>
+        <a href="post-job.html" id="postJobLink" style="display:none;" class="btn-primary">Post Job</a>
+        <button id="logoutBtn" class="btn-secondary">Log Out</button>
+    </div>
+</nav>
+
+<div class="main-content">
+    <div class="dashboard-header">
+        <h2>Welcome back, <span id="userName">User</span>! 👋</h2>
+        <p>Here is your career overview at a glance.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Applications</h3>
+            <p id="statApplications" class="stat-number">0</p>
+            <small>Jobs you've applied to</small>
+        </div>
+        <div class="stat-card">
+            <h3>Saved Jobs</h3>
+            <p id="statSaved" class="stat-number">0</p>
+            <small>Items in your favorites</small>
+        </div>
+        <div class="stat-card">
+            <h3>Recommendations</h3>
+            <p id="statRecommended" class="stat-number">0</p>
+            <small>Skills matching > 60%</small>
+        </div>
+    </div>
+
+    <section id="studentDashboard" class="dashboard-section">
+        <h3>Recommended Jobs for You</h3>
+        <div id="studentDashboardJobs" class="job-card-grid">
+        </div>
+    </section>
+
+    <section id="companyDashboard" class="dashboard-section" style="display: none;">
+        <h3>Your Posted Jobs</h3>
+        <div id="companyDashboardJobs" class="job-card-grid">
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadDashboard();
+    });
+</script>
+</body>
+</html>
